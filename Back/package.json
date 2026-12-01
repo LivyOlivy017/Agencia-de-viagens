@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "agencia-back",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -24,8 +24,8 @@
   },
   "contributors": [],
   "scripts": {
-    "dev": "",
-    "test": ""
+   "dev": "node --watch app.js",
+    "start": "node app.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
