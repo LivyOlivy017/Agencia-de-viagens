@@ -1,5 +1,6 @@
+import "dotenv/config";
 import postgres from "postgres";
 
-const sql = postgres("postgres://root:root@192.168.1.75:5432/postgres");
+const sql = postgres(process.env.DATABASE_URL);
 
 export default sql;
