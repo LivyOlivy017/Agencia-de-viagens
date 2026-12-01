@@ -1,19 +1,11 @@
 import bcrypt from "bcrypt";
 
-export async function CriarHash(senha, salts){
-    //Transformando a senha de texto para hash
-    const hash = await bcrypt.hash(senha, salts);
-    console.log(hash);
-    return hash;
+// Transforma a senha de texto em hash
+export function CriarHash(senha, salts = 10) {
+  return bcrypt.hash(senha, salts);
 }
 
-export async function CompararHash(senha, hash){
-    //Compara a senha original com o hash salvo
-    const teste = await bcrypt.compare(senha, hash);
-    if(teste){
-        return true
-    }
-    else{
-        return false
-    }
+// Compara a senha digitada com o hash salvo (retorna true ou false)
+export function CompararHash(senha, hash) {
+  return bcrypt.compare(senha, hash);
 }
